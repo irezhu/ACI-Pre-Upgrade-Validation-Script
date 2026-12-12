@@ -4522,7 +4522,16 @@ def bgw_vxlan_site_id_crossing_631_check(cversion, tversion, **kwargs):
     if not source_is_611:
         vxlan_sites = icurl('class', 'vxlanSite.json')
 
+    missing_values = {"", "0", "none", "null", "unknown", "unspecified"}
+    missing_site_id = False
     if not vxlan_sites:
+        missing_site_id = True
+    else:
+        attrs = vxlan_sites[0].get('vxlanSite', {}).get('attributes', {})
+        site_id = str(attrs.get('id', '')).strip().lower()
+        missing_site_id = site_id in missing_values
+
+    if missing_site_id:
         data.append([str(cversion), str(tversion), "Configured", "Not Configured"])
         return Result(
             result=FAIL_O,

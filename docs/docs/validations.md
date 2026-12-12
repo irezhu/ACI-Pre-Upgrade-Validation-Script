@@ -2533,7 +2533,8 @@ If `vxlanBgwSet` is absent, the check reports **PASS** with no BGW deployment fo
 When BGW VXLAN deployment is present, the check inspects `vxlanSite`:
 
 1. If the `vxlanSite` object is absent, the check reports **FAIL - OUTAGE WARNING** for affected source versions.
-2. If `vxlanSite.id` is configured (valid range `1-65535`), the check reports **PASS**.
+2. If the `vxlanSite` object is configured without explicitly setting the id, then id defaults to 0 and the check reports **FAIL - OUTAGE WARNING** for affected source versions.
+3. If `vxlanSite.id` is configured (valid range `1-65535`), the check reports **PASS**.
 
 Version applicability:
 

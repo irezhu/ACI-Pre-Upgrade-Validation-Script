@@ -51,6 +51,27 @@ def vxlan_site(site_id):
             script.FAIL_O,
             [["6.2(3a)", "6.3(1b)", "Configured", "Not Configured"]],
         ),
+        (
+            "6.1(2a)",
+            "6.3(1b)",
+            {bgw_set_query: bgw_set(), vxlan_site_query: vxlan_site("0")},
+            script.FAIL_O,
+            [["6.1(2a)", "6.3(1b)", "Configured", "Not Configured"]],
+        ),
+        (
+            "6.2(3a)",
+            "6.3(1b)",
+            {bgw_set_query: bgw_set(), vxlan_site_query: vxlan_site("0")},
+            script.FAIL_O,
+            [["6.2(3a)", "6.3(1b)", "Configured", "Not Configured"]],
+        ),
+        (
+            "6.2(3a)",
+            "6.3(1b)",
+            {bgw_set_query: bgw_set(), vxlan_site_query: vxlan_site("unknown")},
+            script.FAIL_O,
+            [["6.2(3a)", "6.3(1b)", "Configured", "Not Configured"]],
+        ),
         # BGW Set with VXLAN Site
         ("6.1(2a)", "6.3(1b)", {bgw_set_query: bgw_set(), vxlan_site_query: vxlan_site("101")}, script.PASS, None),
         ("6.2(3a)", "6.3(1b)", {bgw_set_query: bgw_set(), vxlan_site_query: vxlan_site("101")}, script.PASS, None),
